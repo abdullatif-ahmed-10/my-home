@@ -1,0 +1,957 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5eee6">
+<title>Abdo & Monushti | 2027</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap');
+
+:root {
+  --cream: #f5eee6;
+  --paper: #fffaf4;
+  --pink: #d9aaa7;
+  --rose: #ad7777;
+  --brown: #594438;
+  --gold: #b18b58;
+  --muted: #927e70;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--cream);
+  color: var(--brown);
+  font-family: 'Cairo', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#lockScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.lock-card {
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+  padding: 45px 25px;
+  background: var(--paper);
+  border: 1px solid #e5d7c8;
+  box-shadow: 0 15px 50px #6a4a3510;
+}
+
+.small-label {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 11px;
+  direction: ltr;
+}
+
+.lock-card h1 {
+  font-family: 'Amiri', serif;
+  font-size: 38px;
+  font-weight: 400;
+  margin: 18px 0 5px;
+}
+
+.lock-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#password {
+  width: 100%;
+  margin: 25px 0 12px;
+  padding: 14px;
+  border: 1px solid #ddcbbc;
+  background: transparent;
+  text-align: center;
+  font-size: 20px;
+  letter-spacing: 8px;
+  outline: none;
+  color: var(--brown);
+}
+
+.main-btn {
+  border: 0;
+  background: var(--brown);
+  color: white;
+  padding: 13px 30px;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.main-btn:hover {
+  background: var(--rose);
+}
+
+#error {
+  color: #b45b5b;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+#mainContent {
+  display: none;
+}
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 70px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero:before,
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border: 1px solid #c9aa8a55;
+  border-radius: 50%;
+}
+
+.hero:before {
+  top: -130px;
+  right: -100px;
+}
+
+.hero:after {
+  bottom: -150px;
+  left: -100px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero .eyebrow {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 12px;
+  direction: ltr;
+}
+
+.hero h1 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(75px, 18vw, 150px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--brown);
+  direction: ltr;
+}
+
+.hero h2 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(28px, 6vw, 42px);
+  font-weight: 400;
+  color: var(--rose);
+}
+
+.hero .intro {
+  margin: 20px auto;
+  max-width: 450px;
+  line-height: 2.2;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.line {
+  width: 65px;
+  height: 1px;
+  background: var(--gold);
+  margin: 25px auto;
+}
+
+/* العد التنازلي */
+.countdown-section {
+  padding: 65px 15px;
+  text-align: center;
+  background: #eee2d7;
+}
+
+.section-label {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 11px;
+  direction: ltr;
+}
+
+.countdown-section h2 {
+  font-family: 'Amiri', serif;
+  font-size: 32px;
+  font-weight: 400;
+  margin: 12px 0 25px;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  direction: ltr;
+  flex-wrap: wrap;
+}
+
+.time-box {
+  min-width: 65px;
+  padding: 15px 10px;
+  background: var(--paper);
+  border: 1px solid #dfcbbb;
+}
+
+.time-box strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 400;
+}
+
+.time-box span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* رسالة انتهاء العد */
+#finished {
+  display: none;
+  max-width: 650px;
+  margin: 30px auto 0;
+  padding: 30px 22px;
+  background: var(--paper);
+  border: 1px solid #dfcbbb;
+  animation: fadeIn 1.2s ease;
+}
+
+#finished h3 {
+  font-family: 'Amiri', serif;
+  color: var(--rose);
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+Abdullatif:
+#finished p {
+  font-size: 14px;
+  line-height: 2.5;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+#finished .final-line {
+  font-family: 'Amiri', serif;
+  font-size: 25px;
+  color: var(--brown);
+  margin-top: 20px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* معرض الذكريات */
+.memories {
+  padding: 90px 15px 70px;
+  text-align: center;
+}
+
+.memories h2 {
+  font-family: 'Amiri', serif;
+  font-size: 42px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.memories .description {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 2;
+}
+
+.photo-stage {
+  position: relative;
+  max-width: 900px;
+  height: 1250px;
+  margin: 50px auto 0;
+}
+
+.photo {
+  position: absolute;
+  background: var(--paper);
+  padding: 11px 11px 35px;
+  box-shadow: 0 12px 35px #49352722;
+  width: 220px;
+  transition: transform .4s, box-shadow .4s;
+  cursor: pointer;
+}
+
+.photo:hover {
+  z-index: 5;
+  transform: rotate(0deg) scale(1.06) !important;
+  box-shadow: 0 20px 45px #49352735;
+}
+
+.photo img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+.photo small {
+  display: block;
+  text-align: center;
+  font-family: 'Amiri', serif;
+  font-size: 17px;
+  padding-top: 8px;
+  color: var(--brown);
+}
+
+.p1 {
+  top: 0;
+  right: 12%;
+  transform: rotate(5deg);
+}
+
+.p2 {
+  top: 240px;
+  left: 9%;
+  transform: rotate(-8deg);
+  width: 190px;
+}
+
+.p2 img {
+  height: 210px;
+}
+
+.p3 {
+  top: 470px;
+  right: 15%;
+  transform: rotate(-5deg);
+  width: 240px;
+}
+
+.p3 img {
+  height: 260px;
+}
+
+.p4 {
+  top: 730px;
+  left: 13%;
+  transform: rotate(7deg);
+  width: 200px;
+}
+
+.p4 img {
+  height: 230px;
+}
+
+.p5 {
+  top: 950px;
+  right: 17%;
+  transform: rotate(4deg);
+  width: 220px;
+}
+
+.p5 img {
+  height: 230px;
+}
+
+.memory-quote {
+  position: absolute;
+  font-family: 'Amiri', serif;
+  color: var(--rose);
+  font-size: 25px;
+  max-width: 180px;
+  line-height: 1.8;
+}
+
+.q1 {
+  top: 160px;
+  left: 38%;
+  transform: rotate(-5deg);
+}
+
+.q2 {
+  top: 570px;
+  left: 40%;
+  transform: rotate(4deg);
+}
+
+.q3 {
+  top: 900px;
+  left: 45%;
+  font-size: 22px;
+}
+
+/* رسالة الحب */
+.letter-section {
+  background: #eee2d7;
+  padding: 90px 22px;
+  text-align: center;
+}
+
+.letter {
+  max-width: 650px;
+  margin: auto;
+  background: var(--paper);
+  padding: 45px 30px;
+  border: 1px solid #e0cbbb;
+  box-shadow: 0 12px 40px #49352710;
+}
+
+.letter h2 {
+  font-family: 'Amiri', serif;
+  font-size: 37px;
+  font-weight: 400;
+  color: var(--rose);
+  margin-bottom: 20px;
+}
+
+.letter p {
+  font-size: 14px;
+  line-height: 2.6;
+  color: var(--muted);
+}
+
+.letter .signature {
+  font-family: 'Amiri', serif;
+  font-size: 25px;
+  color: var(--brown);
+  margin-top: 30px;
+}
+
+/* المفاجأة */
+.surprise {
+  text-align: center;
+  padding: 90px 20px;
+}
+
+.surprise h2 {
+  font-family: 'Amiri', serif;
+  font-size: 35px;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+#surpriseMessage {
+  display: none;
+  font-family: 'Amiri', serif;
+  font-size: 28px;
+  color: var(--rose);
+  line-height: 2;
+  margin: 25px auto;
+  max-width: 500px;
+  animation: fadeIn 1s ease;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: var(--brown);
+  color: #f5eee6;
+  font-family: 'Amiri', serif;
+  font-size: 20px;
+  direction: ltr;
+}
+
+/* تكبير الصور */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: #211913ef;
+  z-index: 30;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#lightbox img {
+  max-width: 90%;
+  max-height: 85vh;
+  object-fit: contain;
+  border: 10px solid var(--paper);
+}
+
+#closeLightbox {
+  position: absolute;
+  top: 20px;
+  left: 25px;
+  color: white;
+  font-size: 32px;
+  background: none;
+  border: 0;
+}
+
+/* تصميم الموبايل */
+@media (max-width: 600px) {
+  .hero {
+    min-height: 80vh;
+  }
+
+  .photo-stage {
+    height: 1150px;
+    max-width: 100%;
+  }
+
+  .photo {
+    width: 155px;
+    padding: 8px 8px 27px;
+  }
+
+  .photo img {
+    height: 175px;
+  }
+
+  .photo small {
+    font-size: 14px;
+  }
+
+  .p1 {
+    top: 0;
+    right: 5%;
+  }
+
+Abdullatif:
+.p2 {
+    top: 205px;
+    left: 4%;
+    width: 145px;
+  }
+
+  .p2 img {
+    height: 160px;
+  }
+
+  .p3 {
+    top: 420px;
+    right: 8%;
+    width: 170px;
+  }
+
+  .p3 img {
+    height: 185px;
+  }
+
+  .p4 {
+    top: 660px;
+    left: 5%;
+    width: 150px;
+  }
+
+  .p4 img {
+    height: 170px;
+  }
+
+  .p5 {
+    top: 900px;
+    right: 10%;
+    width: 160px;
+  }
+
+  .p5 img {
+    height: 170px;
+  }
+
+  .memory-quote {
+    font-size: 17px;
+    max-width: 110px;
+  }
+
+  .q1 {
+    top: 120px;
+    left: 8%;
+  }
+
+  .q2 {
+    top: 560px;
+    left: 48%;
+  }
+
+  .q3 {
+    top: 830px;
+    left: 7%;
+    font-size: 17px;
+  }
+
+  .letter {
+    padding: 35px 20px;
+  }
+
+  #finished {
+    padding: 25px 16px;
+  }
+
+  #finished h3 {
+    font-size: 27px;
+  }
+
+  #finished p {
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة كلمة السر -->
+<div id="lockScreen">
+  <div class="lock-card">
+    <div class="small-label">A LITTLE SURPRISE</div>
+    <h1>إلى منوشتي ❤️</h1>
+    <p>في حاجة صغيرة مستنياكي...</p>
+
+    <input
+      type="password"
+      id="password"
+      placeholder=""
+      maxlength="4"
+      inputmode="numeric"
+    >
+
+    <button class="main-btn" onclick="openSite()">
+      افتحي رسالتك
+    </button>
+
+    <div id="error"></div>
+  </div>
+</div>
+
+<!-- الأغنية -->
+<audio id="music" loop preload="auto">
+  <source src="AUD-20261231-WA0022.mp3" type="audio/mpeg">
+</audio>
+
+<!-- محتوى الموقع -->
+<main id="mainContent">
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">A NEW CHAPTER BEGINS</div>
+      <h1>2027</h1>
+      <h2>سنة جديدة.. وإنتِ معايا</h2>
+      <div class="line"></div>
+
+      <p class="intro">
+        مش مجرد سنة جديدة بتبدأ،
+        دي فرصة جديدة نعيش فيها حكايات أكتر،
+        ونصنع ذكريات تفضل معانا العمر كله.
+      </p>
+
+      <div class="small-label">ABDO & MONUSHTI</div>
+    </div>
+  </section>
+
+  <!-- العد التنازلي -->
+  <section class="countdown-section">
+    <div class="section-label">COUNTING EVERY MOMENT</div>
+    <h2>فاضل على بداية سنتنا</h2>
+
+    <div class="countdown" id="countdown">
+      <div class="time-box">
+        <strong id="days">00</strong>
+        <span>يوم</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="hours">00</strong>
+        <span>ساعة</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="minutes">00</strong>
+        <span>دقيقة</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="seconds">00</strong>
+        <span>ثانية</span>
+      </div>
+    </div>
+
+    <!-- الرسالة بعد انتهاء العد -->
+    <div id="finished">
+      <div class="section-label">HAPPY NEW YEAR</div>
+
+      <h3>Happy New Year 2027 ♡</h3>
+
+      <h3>بدأت سنتنا يا منوشتي ❤️</h3>
+
+      <p>
+        كل ثانية عدّت كانت بتقربنا من سنة جديدة،
+        ونفسي كل لحظة جاية تكوني فيها معايا.
+      </p>
+
+      <p>
+        مش عايز من السنة دي كتير...
+        عايز ضحكتك تفضل منورة أيامي،
+        ونفضل نحقق أحلامنا واحدة واحدة،
+        ونكون لبعض في الحلو والصعب.
+      </p>
+
+      <p>
+        ويا رب لما نوصل لآخر يوم في 2027،
+        نكون بنبص لبعض وبنقول:
+        كانت سنة حلوة عشان عشناها سوا.
+      </p>
+
+      <div class="final-line">
+        كل سنة وإنتِ اختياري ❤️
+        <br>
+        Abdo ♥ Monushti
+      </div>
+    </div>
+  </section>
+
+  <!-- معرض الذكريات -->
+  <section class="memories">
+    <div class="section-label">OUR LITTLE WORLD</div>
+    <h2>حكايتنا في صور</h2>
+
+    <p class="description">
+      شوية لحظات.. بس كل لحظة فيهم ليها مكان في قلبي.
+    </p>
+
+    <div class="photo-stage">
+
+      <div class="photo p1" onclick="showPhoto(this)">
+        <img src="IMG_1837.jpg" alt="ذكرياتنا">
+        <small>بداية حكايتنا ♡</small>
+      </div>
+
+      <div class="photo p2" onclick="showPhoto(this)">
+        <img src="IMG_20261127_165939.jpg" alt="ذكرياتنا">
+        <small>ضحكتك المفضلة</small>
+      </div>
+
+      <div class="memory-quote q1">
+        بعض الناس بيخلوا الدنيا أحلى.
+      </div>
+
+      <div class="photo p3" onclick="showPhoto(this)">
+        <img src="IMG-20261225-WA0031.jpg" alt="ذكرياتنا">
+        <small>لحظة مش بتتنسي</small>
+      </div>
+
+
+<div class="memory-quote q2">
+        وجودك لوحده كفاية.
+      </div>
+
+      <div class="photo p4" onclick="showPhoto(this)">
+        <img src="de3e6598c5d723ddd4d6670f68ca3fe04e17f47adee74b4952f64ee0e0875521.png" alt="ذكرياتنا">
+        <small>تفاصيل بحبها</small>
+      </div>
+
+      <div class="memory-quote q3">
+        ولسه أحلى كتير جاي.
+      </div>
+
+      <div class="photo p5" onclick="showPhoto(this)">
+        <img src="IMG-20261218-WA0176.jpg" alt="ذكرياتنا">
+        <small>والمشوار لسه طويل</small>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- رسالة الحب -->
+  <section class="letter-section">
+    <div class="letter">
+      <div class="section-label">A LETTER FOR YOU</div>
+      <h2>من قلبي ليكي يا منوشتي</h2>
+
+      <p>
+        مش عارف أبدأ كلامي منين، بس عارف إن وجودك في حياتي
+        من أحلى الحاجات اللي حصلتلي.
+
+        <br><br>
+
+        نفسي السنة الجديدة تكون مليانة ضحك وفرحة ونجاحات
+        وحاجات حلوة نعيشها سوا.
+
+        <br><br>
+
+        نفسي أفضل الشخص اللي تحكيله كل حاجة،
+        واللي تلاقيه جنبك في كل وقت،
+        واللي يفضل يحاول يشوف ضحكتك مهما كانت الدنيا صعبة.
+
+        <br><br>
+
+        مش بوعدك إن كل الأيام هتكون مثالية،
+        بس بوعدك إني هفضل أحاول أخلي أيامنا أحلى،
+        وإنك هتفضلي غالية عندي في كل يوم جديد.
+
+        <br><br>
+
+        ويا رب لما نوصل لآخر يوم في 2027،
+        نبص لبعض ونقول:
+        كانت سنة حلوة عشان عشناها سوا.
+      </p>
+
+      <div class="signature">
+        كل سنة وإنتِ اختياري ❤️
+        <br>
+        Abdo
+      </div>
+    </div>
+  </section>
+
+  <!-- المفاجأة -->
+  <section class="surprise">
+    <div class="section-label">ONE LAST THING</div>
+    <h2>لسه في حاجة صغيرة ليكي...</h2>
+
+    <button class="main-btn" onclick="showSurprise()">
+      دوسي هنا ❤️
+    </button>
+
+    <div id="surpriseMessage">
+      هختارك إنتِ...
+      <br>
+      في 2027، وفي كل سنة بعدها.
+      <br>
+      ❤️
+    </div>
+  </section>
+
+  <footer>
+    ABDO ♥ MONUSHTI
+    <br>
+    <span style="font-size:13px">Our story, our forever.</span>
+  </footer>
+
+</main>
+
+<!-- نافذة تكبير الصورة -->
+<div id="lightbox" onclick="closePhoto()">
+  <button id="closeLightbox" aria-label="إغلاق">×</button>
+  <img id="bigPhoto" src="" alt="صورة مكبرة">
+</div>
+
+<script>
+
+/* فتح الموقع */
+function openSite() {
+  const pass = document.getElementById("password").value;
+
+  if (pass === "2027") {
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+
+    const music = document.getElementById("music");
+    music.volume = 0.45;
+
+    music.play().catch(function(error) {
+      console.log("تعذر تشغيل الأغنية:", error);
+    });
+
+    updateCountdown();
+
+  } else {
+    document.getElementById("error").textContent =
+      "جربي تاني يا منوشتي ❤️";
+  }
+}
+
+/* الضغط على Enter */
+document.getElementById("password").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    openSite();
+  }
+});
+
+/* العد التنازلي */
+const targetDate = new Date(2027, 0, 1, 0, 0, 0).getTime();
+
+let countdownTimer;
+
+function updateCountdown() {
+  const now = Date.now();
+  const diff = targetDate - now;
+
+  if (diff <= 0) {
+    document.getElementById("countdown").style.display = "none";
+    document.getElementById("finished").style.display = "block";
+    clearInterval(countdownTimer);
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(diff / (1000 * 60 * 60 * 24));
+
+  document.getElementById("hours").textContent =
+    Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+  document.getElementById("minutes").textContent =
+    Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+  document.getElementById("seconds").textContent =
+    Math.floor((diff % (1000 * 60)) / 1000);
+}
+
+countdownTimer = setInterval(updateCountdown, 1000);
+
+/* تكبير الصور */
+function showPhoto(element) {
+  const image = element.querySelector("img");
+
+  document.getElementById("bigPhoto").src = image.src;
+  document.getElementById("lightbox").style.display = "flex";
+}
+
+function closePhoto() {
+  document.getElementById("lightbox").style.display = "none";
+}
+
+
+/* إغلاق الصورة بزر Escape */
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") {
+    closePhoto();
+  }
+});
+
+/* المفاجأة */
+function showSurprise() {
+  document.getElementById("surpriseMessage").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
